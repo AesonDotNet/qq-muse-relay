@@ -163,6 +163,10 @@ python3 -m unittest discover -s tests -t .
 - 单前端实例设计：同一个 QQ 机器人只能跑一个 `qq-front`。
 - 延迟主要取决于 Muse 侧：hook 能否长轮询、唤醒时是否直接带上消息正文、worker 是否保持热状态。
 
+## 社区支持
+
+- [LINUX DO](https://linux.do)：交流使用经验、反馈问题与建议。
+
 ## 许可证
 
 [MIT](LICENSE)
