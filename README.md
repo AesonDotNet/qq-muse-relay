@@ -162,6 +162,7 @@ python3 -m unittest discover -s tests -t .
 - 原生 markdown 需要向平台申请。
 - 单前端实例设计：同一个 QQ 机器人只能跑一个 `qq-front`。
 - 延迟主要取决于 Muse 侧：hook 能否长轮询、唤醒时是否直接带上消息正文、worker 是否保持热状态。
+- Muse 空闲时会杀 VM，而 hook 只在 VM 唤醒期间生效。解决方法是在 Muse 里建一个 5 分钟一次的 cron，检查 QQ 中继队列/hook，没消息就静默：每 5 分钟把 VM 叫醒一次，唤醒窗口约 6 分钟，完美衔接，实现 hook 连续轮询。
 
 ## 社区支持
 

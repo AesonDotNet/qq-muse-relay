@@ -163,6 +163,7 @@ Fully offline: the network layer is replaced by fakes, and SSH by an in-memory f
 - Native markdown has to be requested from the platform.
 - Single front instance: run only one `qq-front` per QQ bot.
 - Latency is dominated by the Muse side: whether the hook long-polls, whether the wake payload carries the message text, and whether the worker is kept warm.
+- Muse kills the VM when idle, and the hook only runs while the VM is awake. The fix is a cron job in Muse that runs every 5 minutes, checks the QQ relay queue/hook, and stays silent when there is nothing: it wakes the VM every 5 minutes and the wake window is about 6 minutes, so they dovetail perfectly and the hook polls continuously.
 
 ## License
 
